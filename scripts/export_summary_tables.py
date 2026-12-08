@@ -35,10 +35,10 @@ def main() -> None:
                     "track": trk,
                     "best_acc": float(best_acc["acc_mean"]),
                     "acc_std": float(best_acc["acc_std"]),
-                    "acc_mode": "S-T" if bool(best_acc["smote_tomek"]) else "Raw",
+                    "acc_mode": ("Mod S-T" if trk.startswith("Enh_") else "S-T") if bool(best_acc["smote_tomek"]) else "Raw",
                     "acc_algorithm": str(best_acc["algorithm"]),
                     "best_mcc": float(best_mcc["mcc_mean"]),
-                    "mcc_mode": "S-T" if bool(best_mcc["smote_tomek"]) else "Raw",
+                    "mcc_mode": ("Mod S-T" if trk.startswith("Enh_") else "S-T") if bool(best_mcc["smote_tomek"]) else "Raw",
                     "mcc_algorithm": str(best_mcc["algorithm"]),
                 }
             )

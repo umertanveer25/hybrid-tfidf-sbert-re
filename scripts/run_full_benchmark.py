@@ -53,7 +53,7 @@ def run_dataset(name: str, jobs: int, emb_mini_model=None, emb_mpnet_model=None,
 
     rows = []
     for track, use_st in pairs:
-        st_label = "S-T" if use_st else "Raw (No ST)"
+        st_label = ("Mod S-T" if track.startswith("Enh_") else "S-T") if use_st else "Raw (No ST)"
         t_prep = time.perf_counter()
         folds = Parallel(n_jobs=jobs, max_nbytes=None)(
             delayed(prepare_fold)(i, tr, va, name, track, texts, y, emb_mini, emb_mpnet, use_st)

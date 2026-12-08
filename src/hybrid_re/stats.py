@@ -22,9 +22,9 @@ TRACK_ORDER = [
     ("B2", False, "B2 Raw"),
     ("B2", True, "B2 S-T"),
     ("Enh_MiniLM", False, "Enh_MiniLM Raw"),
-    ("Enh_MiniLM", True, "Enh_MiniLM S-T"),
+    ("Enh_MiniLM", True, "Enh_MiniLM Mod S-T"),
     ("Enh_MPNet", False, "Enh_MPNet Raw"),
-    ("Enh_MPNet", True, "Enh_MPNet S-T"),
+    ("Enh_MPNet", True, "Enh_MPNet Mod S-T"),
 ]
 
 
@@ -82,7 +82,7 @@ def compute_level2_omnibus(results_dir=RESULTS_DIR) -> tuple[pd.DataFrame, pd.Da
         df = pd.read_csv(results_dir / f"full_suite_{ds_name}.csv")
         df["alg_norm"] = df["algorithm"].map(normalize_alg_name)
         df["track_label"] = df.apply(
-            lambda r: f"{r['track']} {'S-T' if bool(r['smote_tomek']) else 'Raw'}",
+            lambda r: f"{r['track']} {('Mod S-T' if r['track'].startswith('Enh_') else 'S-T') if bool(r['smote_tomek']) else 'Raw'}",
             axis=1,
         )
         dfs.append(df)
@@ -108,8 +108,8 @@ def compute_level2_omnibus(results_dir=RESULTS_DIR) -> tuple[pd.DataFrame, pd.Da
         se = np.sqrt(k_tracks * (k_tracks + 1) / (6.0 * n_blocks))
         cd_05 = float((studentized_range.ppf(0.95, k_tracks, np.inf) / np.sqrt(2.0)) * se)
 
-        ref_idx = track_cols.index("Enh_MPNet S-T")
-        ref_vals = piv["Enh_MPNet S-T"].to_numpy()
+        ref_idx = track_cols.index("Enh_MPNet Mod S-T")
+        ref_vals = piv["Enh_MPNet Mod S-T"].to_numpy()
         p_wil_raw, p_nem_raw = [], []
         for idx, col in enumerate(track_cols):
             if idx == ref_idx:
@@ -149,11 +149,11 @@ def compute_level2_omnibus(results_dir=RESULTS_DIR) -> tuple[pd.DataFrame, pd.Da
         piv_acc = sub.pivot(index="alg_norm", columns="track_label", values="acc_mean")[track_cols].dropna()
         stat, p_fried = friedmanchisquare(*[piv_acc[c].to_numpy() for c in track_cols])
         ranks = np.apply_along_axis(lambda r: rankdata(-r), 1, piv_acc.to_numpy()).mean(axis=0)
-        mp_st = piv_acc["Enh_MPNet S-T"].to_numpy()
+        mp_st = piv_acc["Enh_MPNet Mod S-T"].to_numpy()
         comps = [
             ("B1 S-T", piv_acc["B1 S-T"].to_numpy()),
             ("B2 S-T", piv_acc["B2 S-T"].to_numpy()),
-            ("Enh_MiniLM S-T", piv_acc["Enh_MiniLM S-T"].to_numpy()),
+            ("Enh_MiniLM Mod S-T", piv_acc["Enh_MiniLM Mod S-T"].to_numpy()),
             ("Enh_MPNet Raw", piv_acc["Enh_MPNet Raw"].to_numpy()),
         ]
         p_vals = [1.0 if np.all(mp_st - arr == 0) else float(wilcoxon(mp_st, arr).pvalue) for _, arr in comps]
@@ -166,8 +166,8 @@ def compute_level2_omnibus(results_dir=RESULTS_DIR) -> tuple[pd.DataFrame, pd.Da
                 "friedman_p": float(p_fried),
                 "rank_B1_ST": round(float(ranks[track_cols.index("B1 S-T")]), 3),
                 "rank_B2_ST": round(float(ranks[track_cols.index("B2 S-T")]), 3),
-                "rank_Enh_MiniLM_ST": round(float(ranks[track_cols.index("Enh_MiniLM S-T")]), 3),
-                "rank_Enh_MPNet_ST": round(float(ranks[track_cols.index("Enh_MPNet S-T")]), 3),
+                "rank_Enh_MiniLM_ModST": round(float(ranks[track_cols.index("Enh_MiniLM Mod S-T")]), 3),
+                "rank_Enh_MPNet_ModST": round(float(ranks[track_cols.index("Enh_MPNet Mod S-T")]), 3),
                 "p_wil_vs_B1_ST": p_vals[0],
                 "p_holm_vs_B1_ST": p_holm[0],
                 "p_wil_vs_B2_ST": p_vals[1],

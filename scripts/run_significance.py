@@ -70,8 +70,9 @@ def eval_champion_oof(ds_name, texts, y, splits, n_samples, emb_mini, emb_mpnet,
         fold_accs[idx] = acc
         fold_mccs[idx] = mcc
     del folds
+    st_lbl = "Mod S-T" if track.startswith("Enh_") else "S-T"
     return {
-        "label": f"{track} {'S-T' if use_st else 'Raw'} | {alg_name}",
+        "label": f"{track} {st_lbl if use_st else 'Raw'} | {alg_name}",
         "fold_accs": fold_accs,
         "fold_mccs": fold_mccs,
         "oof_pred": oof_pred,
@@ -116,7 +117,7 @@ def run_level1(jobs: int) -> pd.DataFrame:
             ("Enh_MPNet Best vs B1 Best", cfg_mp, cfg_b1),
             ("Enh_MPNet Best vs B2 Best", cfg_mp, cfg_b2),
             ("Enh_MiniLM Best vs B2 Best", cfg_ml, cfg_b2),
-            ("Enh_MPNet Winner: S-T vs Raw", mp_st_cfg, mp_raw_cfg),
+            ("Enh_MPNet Winner: Mod S-T vs Raw", mp_st_cfg, mp_raw_cfg),
         ]:
             a, b = evals[cfg_a], evals[cfg_b]
             mc = mcnemar_test(y, a["oof_pred"], b["oof_pred"])

@@ -97,11 +97,11 @@ Across all 5 benchmarks, **`Enh_MPNet` achieves the #1 overall Accuracy and MCC 
 
 | Dataset | `B1` Best *(TF-IDF)* | `B2` Best *(TF-IDF + MiniLM)* | `Enh_MiniLM` Best *(Ours)* | `Enh_MPNet` Best *(Ours)* | Gain vs `B1` | Gain vs `B2` | Best Proposed MCC |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **`PROMISE_exp`** | `77.82%` *(SVM Lin S-T)* | `80.81%` *(LR Tuned S-T)* | `82.56%` *(LinearSVC S-T)* | **`85.14%`** *(LinearSVC S-T)* | **`+7.32 pp`** | **`+4.33 pp`** | **`0.7997`** |
-| **`DOSSPRE`** | `77.05%` *(LinearSVC Raw)* | `80.31%` *(SVM Lin Raw)* | `80.39%` *(LR Tuned Raw)* | **`81.83%`** *(LR Tuned S-T)* | **`+4.79 pp`** | **`+1.52 pp`** | **`0.6920`** |
-| **`FR_NFR`** | `88.40%` *(SVM RBF Raw)* | `89.34%` *(SVM RBF S-T)* | `89.68%` *(SVM RBF Raw)* | **`90.13%`** *(SVM RBF S-T)* | **`+1.73 pp`** | **`+0.79 pp`** | **`0.7807`** |
-| **`FNFC`** | `90.14%` *(LinearSVC Raw)* | `90.33%` *(SVM Lin Raw)* | `91.18%` *(Ridge S-T)* | **`91.39%`** *(Ridge S-T)* | **`+1.25 pp`** | **`+1.06 pp`** | **`0.6477`** |
-| **`Medical_Req`** | **`99.38%`** *(DT Raw)* | `99.06%` *(RF S-T)* | **`99.38%`** *(LR C=1.0)* | `99.06%` *(MNB/RBF/Ada)* | `0.00 pp` | `+0.32 pp` | **`0.9879`** |
+| **`PROMISE_exp`** | `77.82%` *(SVM Lin S-T)* | `80.81%` *(LR Tuned S-T)* | `82.56%` *(LinearSVC Mod S-T)* | **`85.14%`** *(LinearSVC Mod S-T)* | **`+7.32 pp`** | **`+4.33 pp`** | **`0.7997`** |
+| **`DOSSPRE`** | `77.05%` *(LinearSVC Raw)* | `80.31%` *(SVM Lin Raw)* | `80.39%` *(LR Tuned Raw)* | **`81.83%`** *(LR Tuned Mod S-T)* | **`+4.79 pp`** | **`+1.52 pp`** | **`0.6920`** |
+| **`FR_NFR`** | `88.40%` *(SVM RBF Raw)* | `89.34%` *(SVM RBF S-T)* | `89.68%` *(SVM RBF Raw)* | **`90.13%`** *(SVM RBF Mod S-T)* | **`+1.73 pp`** | **`+0.79 pp`** | **`0.7807`** |
+| **`FNFC`** | `90.14%` *(LinearSVC Raw)* | `90.33%` *(SVM Lin Raw)* | `91.18%` *(Ridge Mod S-T)* | **`91.39%`** *(Ridge Mod S-T)* | **`+1.25 pp`** | **`+1.06 pp`** | **`0.6477`** |
+| **`Medical_Req`** | **`99.38%`** *(DT Raw)* | `99.06%` *(RF S-T)* | **`99.38%`** *(LR C=1.0 Mod S-T / Raw)* | `99.06%` *(MNB Mod S-T)* | `0.00 pp` | `+0.32 pp` | **`0.9879`** |
 
 <p align="center">
   <img src="figures/fig2_five_dataset_comparison.png" alt="5-Dataset Champion Accuracy and MCC Comparison" width="94%"/>
@@ -128,7 +128,7 @@ All values below report mean Stratified CV **Accuracy (%)** verbatim from [`resu
 ### 5.1 `PROMISE_exp` ($N=969$, $C=12$, 10-Fold Stratified CV)
 Source: [`results/full_suite_PROMISE_exp.csv`](results/full_suite_PROMISE_exp.csv)
 
-| Classifier | B1 Raw | B1 S-T | B2 Raw | B2 S-T | MiniLM Raw | MiniLM S-T | MPNet Raw | MPNet S-T |
+| Classifier | B1 Raw | B1 S-T | B2 Raw | B2 S-T | MiniLM Raw | MiniLM Mod S-T | MPNet Raw | MPNet Mod S-T |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Decision Tree | 56.67 | 63.89 | 47.88 | 48.20 | 49.84 | 53.04 | 52.22 | 50.88 |
 | Random Forest | 65.12 | 71.52 | 60.37 | 74.30 | 63.16 | 70.69 | 65.22 | 71.21 |
@@ -145,14 +145,14 @@ Source: [`results/full_suite_PROMISE_exp.csv`](results/full_suite_PROMISE_exp.cs
 | LinearSVC (C=1.5 / 2.0) | **76.78** | 77.50 | **80.39** | 79.97 | **82.46** | **82.56** | **84.11** | **85.14** |
 | RidgeClassifier (alpha=1.0) | 75.54 | 76.99 | 79.05 | 78.94 | 80.29 | 81.63 | 82.04 | 84.11 |
 
-> **Key Insight:** On `PROMISE_exp`, `Enh_MPNet S-T` with `LinearSVC (C=1.5)` reaches **`85.14% ± 1.86%`** (`84.22%` W-F1, `71.94%` M-F1, **`0.7997` MCC**), outperforming every `B1` (`77.82%`) and `B2` (`80.81%`) model decisively (`p_Holm5 = 1.86e-5`). Full SMOTE-Tomek `LinearSVC (C=1.0)` in our ablation study reaches **`85.45%`** (`0.8049` MCC, `72.79%` M-F1).
+> **Key Insight:** On `PROMISE_exp`, `Enh_MPNet Mod S-T` with `LinearSVC (C=1.5)` reaches **`85.14% ± 1.86%`** (`84.22%` W-F1, `71.94%` M-F1, **`0.7997` MCC**), outperforming every `B1` (`77.82%`) and `B2` (`80.81%`) model decisively (`p_Holm5 = 1.86e-5`). Full SMOTE-Tomek `LinearSVC (C=1.0)` in our ablation study reaches **`85.45%`** (`0.8049` MCC, `72.79%` M-F1).
 
 ---
 
 ### 5.2 `DOSSPRE` ($N=1,316$, $C=11$, 10-Fold Stratified CV)
 Source: [`results/full_suite_DOSSPRE.csv`](results/full_suite_DOSSPRE.csv)
 
-| Classifier | B1 Raw | B1 S-T | B2 Raw | B2 S-T | MiniLM Raw | MiniLM S-T | MPNet Raw | MPNet S-T |
+| Classifier | B1 Raw | B1 S-T | B2 Raw | B2 S-T | MiniLM Raw | MiniLM Mod S-T | MPNet Raw | MPNet Mod S-T |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Decision Tree | 67.32 | 65.20 | 57.60 | 51.67 | 60.86 | 63.60 | 61.02 | 62.60 |
 | Random Forest | 73.10 | 72.49 | 68.92 | 76.66 | 73.25 | 75.45 | 73.02 | 76.13 |
@@ -176,7 +176,7 @@ Source: [`results/full_suite_DOSSPRE.csv`](results/full_suite_DOSSPRE.csv)
 ### 5.3 `FR_NFR` ($N=6,086$, $C=2$, 10-Fold Stratified CV)
 Source: [`results/full_suite_FR_NFR.csv`](results/full_suite_FR_NFR.csv)
 
-| Classifier | B1 Raw | B1 S-T | B2 Raw | B2 S-T | MiniLM Raw | MiniLM S-T | MPNet Raw | MPNet S-T |
+| Classifier | B1 Raw | B1 S-T | B2 Raw | B2 S-T | MiniLM Raw | MiniLM Mod S-T | MPNet Raw | MPNet Mod S-T |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Decision Tree | 79.02 | 77.24 | 73.87 | 75.19 | 76.68 | 75.72 | 75.80 | 75.25 |
 | Random Forest | 85.28 | 86.56 | 83.91 | 85.05 | 86.39 | 87.50 | 85.80 | 87.32 |
@@ -200,7 +200,7 @@ Source: [`results/full_suite_FR_NFR.csv`](results/full_suite_FR_NFR.csv)
 ### 5.4 `FNFC` ($N=7,060$, $C=14$, 5-Fold Stratified CV, IR = `670.0:1`)
 Source: [`results/full_suite_FNFC.csv`](results/full_suite_FNFC.csv)
 
-| Classifier | B1 Raw | B1 S-T | B2 Raw | B2 S-T | MiniLM Raw | MiniLM S-T | MPNet Raw | MPNet S-T |
+| Classifier | B1 Raw | B1 S-T | B2 Raw | B2 S-T | MiniLM Raw | MiniLM Mod S-T | MPNet Raw | MPNet Mod S-T |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Decision Tree | 87.00 | 86.15 | 83.50 | 81.44 | 83.60 | 83.80 | 84.35 | 83.26 |
 | Random Forest | 89.42 | 88.24 | 86.59 | 87.25 | 88.87 | 89.19 | 88.78 | 89.24 |
@@ -217,14 +217,14 @@ Source: [`results/full_suite_FNFC.csv`](results/full_suite_FNFC.csv)
 | LinearSVC (C=1.5 / 2.0) | **90.14** | 89.96 | 90.06 | 89.53 | **90.96** | 90.92 | 90.81 | 90.79 |
 | RidgeClassifier (alpha=1.0) | 89.69 | **90.06** | 90.01 | 90.00 | 90.28 | **91.18** | 90.45 | **91.39** |
 
-> **Key Insight:** Because `FNFC` is 85.4% Functional (`6,030 / 7,060`) with `SC = 9` samples, accuracy alone masks minority recall. Applying moderated S-T to `Enh_MPNet RidgeClassifier` lifts **Accuracy from `90.45% → 91.39%` (`+0.94 pp`)** while boosting **MCC by `+0.0721` (`0.5756 → 0.6477`)** and **Macro-F1 by `+9.43 pp` (`37.71% → 47.14%`)**.
+> **Key Insight:** Because `FNFC` is 85.4% Functional (`6,030 / 7,060`) with `SC = 9` samples, accuracy alone masks minority recall. Applying `Mod S-T` to `Enh_MPNet RidgeClassifier` lifts **Accuracy from `90.45% → 91.39%` (`+0.94 pp`)** while boosting **MCC by `+0.0721` (`0.5756 → 0.6477`)** and **Macro-F1 by `+9.43 pp` (`37.71% → 47.14%`)**.
 
 ---
 
 ### 5.5 `Medical_Req` ($N=320$, $C=2$, 10-Fold Stratified CV, IR = `1.02:1`)
 Source: [`results/full_suite_Medical_Req.csv`](results/full_suite_Medical_Req.csv)
 
-| Classifier | B1 Raw | B1 S-T | B2 Raw | B2 S-T | MiniLM Raw | MiniLM S-T | MPNet Raw | MPNet S-T |
+| Classifier | B1 Raw | B1 S-T | B2 Raw | B2 S-T | MiniLM Raw | MiniLM Mod S-T | MPNet Raw | MPNet Mod S-T |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Decision Tree | **99.38** | **99.06** | 97.50 | 98.12 | 97.50 | 98.12 | 98.12 | 97.81 |
 | Random Forest | 98.75 | 98.75 | **98.75** | **99.06** | 98.44 | 98.44 | 98.44 | 98.75 |
@@ -254,7 +254,7 @@ Evaluating both `Raw` and `S-T` across all 14 algorithms explains *when* resampl
 </p>
 
 1. **Margin, Linear & Tree Ensembles Gain MCC:** Averaged across all 5 datasets in `Enh_MPNet`, SMOTE-Tomek improves **MCC** on `Logistic Regression (C=1.0)` (`+0.072`), `Random Forest` (`+0.046`), `MultinomialNB` (`+0.044`), `RidgeClassifier` (`+0.028`), `SVM RBF` (`+0.024`), and `Logistic Regression (Tuned)` (`+0.017`).
-2. **Moderated S-T Eliminates `AdaBoost` Collapse:** Unmoderated oversampling in `B1`/`B2` floods majority regions and causes `AdaBoost` to collapse (`-6.98 pp` and `-6.27 pp` mean accuracy), whereas bounded `Enh_MiniLM` (`+0.92 pp`, `+0.053` MCC) and `Enh_MPNet` (`+1.14 pp`, `+0.054` MCC) remain stable and positive.
+2. **`Mod S-T` Eliminates `AdaBoost` Collapse:** Unmoderated oversampling in `B1`/`B2` floods majority regions and causes `AdaBoost` to collapse (`-6.98 pp` and `-6.27 pp` mean accuracy), whereas bounded `Enh_MiniLM Mod S-T` (`+0.92 pp`, `+0.053` MCC) and `Enh_MPNet Mod S-T` (`+1.14 pp`, `+0.054` MCC) remain stable and positive.
 3. **Why Distance-Based `KNN` Degrades Under SMOTE-Tomek (`-11.8` to `-22.4 pp`):** Interpolating dense minority points creates synthetic clusters inside majority feature space, causing local $k$-nearest neighbors to over-predict minority labels during majority test queries. Pairwise margin models (`LinearSVC`, `Ridge`, `LogReg`) should always be paired with SMOTE-Tomek rather than unweighted `KNN`.
 
 ---
@@ -311,18 +311,18 @@ Sources: [`nested_cv_results.csv`](results/nested_cv_results.csv), [`repeated_10
 ### 8.1 Level 2 — Global Friedman & Nemenyi Post-Hoc Ranking (65 Paired Blocks: 5 Datasets × 13 Shared Classifiers)
 Source: [`results/all_datasets_level2_friedman_nemenyi.csv`](results/all_datasets_level2_friedman_nemenyi.csv) | **MCC Omnibus:** $\chi^2_F = 97.291$, **$p = 3.91 \times 10^{-18}$**, **$CD = 1.3023$** ($\alpha = 0.05$)
 
-| Track | Mean MCC | Mean Rank *(MCC)* | Nemenyi $p$ vs `MPNet S-T` | Holm–Wilcoxon $p$ | Mean Acc (%) | Mean Rank *(Acc)* |
+| Track | Mean MCC | Mean Rank *(MCC)* | Nemenyi $p$ vs `MPNet Mod S-T` | Holm–Wilcoxon $p$ | Mean Acc (%) | Mean Rank *(Acc)* |
 |---|---:|---:|---:|---:|---:|---:|
-| **`Enh_MPNet S-T` (Ours)** | **`0.6703`** | **`3.0462`** *(Rank #1)* | — | — | 81.87 | 3.4462 |
+| **`Enh_MPNet Mod S-T` (Ours)** | **`0.6703`** | **`3.0462`** *(Rank #1)* | — | — | 81.87 | 3.4462 |
 | `Enh_MPNet Raw` (Ours) | 0.6649 | 3.3308 | 0.9979 | 0.2127 | **84.16** | **3.0692** |
-| `Enh_MiniLM S-T` (Ours) | 0.6620 | 3.6462 | 0.8593 | `2.67e-4` | 81.44 | 3.9000 |
+| `Enh_MiniLM Mod S-T` (Ours) | 0.6620 | 3.6462 | 0.8593 | `2.67e-4` | 81.44 | 3.9000 |
 | `Enh_MiniLM Raw` (Ours) | 0.6567 | 4.0308 | 0.2981 | `0.0301` | 83.67 | 3.7462 |
 | `B2 S-T` *(Baseline 2)* | 0.6411 | 5.0538 | **`8.09e-5`** | **`2.91e-6`** | 79.87 | 5.3769 |
 | `B2 Raw` *(Baseline 2)* | 0.6278 | 5.3462 | **`2.40e-6`** | **`7.72e-4`** | 82.74 | 4.9615 |
 | `B1 Raw` *(Baseline 1)* | 0.5924 | 5.7077 | **`1.64e-8`** | **`1.72e-4`** | 81.38 | 5.4077 |
 | `B1 S-T` *(Baseline 1)* | 0.6091 | 5.8385 | **`2.27e-9`** | **`3.11e-7`** | 77.42 | 6.0923 |
 
-*(Accuracy across all 13 classifiers has $\chi^2_F = 95.093, p = 1.11 \times 10^{-17}$; `Enh_MPNet Raw` ranks #1 in raw Accuracy across all 13 classifiers due to `KNN`'s S-T drop, while `Enh_MPNet S-T` ranks #1 in overall MCC.)*
+*(Accuracy across all 13 classifiers has $\chi^2_F = 95.093, p = 1.11 \times 10^{-17}$; `Enh_MPNet Raw` ranks #1 in raw Accuracy across all 13 classifiers due to `KNN`'s S-T drop, while `Enh_MPNet Mod S-T` ranks #1 in overall MCC.)*
 
 ### 8.2 Level 1 — Per-Dataset Out-of-Fold McNemar, Holm-5, Wilcoxon & Effect Size
 Source: [`results/all_datasets_level1_significance.csv`](results/all_datasets_level1_significance.csv)

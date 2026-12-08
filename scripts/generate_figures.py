@@ -54,11 +54,11 @@ def load_champions() -> pd.DataFrame:
                     "track": trk_key,
                     "acc_mean": float(best_acc["acc_mean"]),
                     "acc_std": float(best_acc["acc_std"]),
-                    "acc_mode": "S-T" if bool(best_acc["smote_tomek"]) else "Raw",
+                    "acc_mode": ("Mod\nS-T" if trk_key.startswith("Enh_") else "S-T") if bool(best_acc["smote_tomek"]) else "Raw",
                     "acc_alg": str(best_acc["algorithm"]),
                     "mcc_mean": float(best_mcc["mcc_mean"]),
                     "mcc_std": float(best_mcc["mcc_std"]),
-                    "mcc_mode": "S-T" if bool(best_mcc["smote_tomek"]) else "Raw",
+                    "mcc_mode": ("Mod\nS-T" if trk_key.startswith("Enh_") else "S-T") if bool(best_mcc["smote_tomek"]) else "Raw",
                     "mcc_alg": str(best_mcc["algorithm"]),
                 }
             )
@@ -141,11 +141,12 @@ def plot_fig2_all_in_one() -> Path:
             )
             ax1.text(
                 bar.get_x() + bar.get_width() / 2.0,
-                71.1,
+                70.85,
                 mode,
                 ha="center",
                 va="bottom",
-                fontsize=7.0,
+                fontsize=6.6,
+                linespacing=0.92,
                 color="white",
                 fontweight="bold",
                 zorder=5,
@@ -186,11 +187,12 @@ def plot_fig2_all_in_one() -> Path:
             )
             ax2.text(
                 bar.get_x() + bar.get_width() / 2.0,
-                0.422,
+                0.415,
                 mode,
                 ha="center",
                 va="bottom",
-                fontsize=7.0,
+                fontsize=6.6,
+                linespacing=0.92,
                 color="white",
                 fontweight="bold",
                 zorder=5,
@@ -360,8 +362,8 @@ def plot_fig3_five_dataset_accuracy_mcc() -> Path:
     from matplotlib.patches import Patch
 
     legend_handles = [
-        Patch(facecolor="#e2e8f0", edgecolor="#475569", hatch="///", label="Raw Baseline (No SMOTE-Tomek)"),
-        Patch(facecolor="#475569", edgecolor="#0f172a", label="With SMOTE-Tomek (S-T)"),
+        Patch(facecolor="#e2e8f0", edgecolor="#475569", hatch="///", label="Raw Baseline (No Resampling)"),
+        Patch(facecolor="#475569", edgecolor="#0f172a", label="Resampled (S-T for B1/B2 · Mod S-T for Ours)"),
         Patch(facecolor="#64748b", edgecolor="#0f172a", label="Baseline 1 (Barak Or)"),
         Patch(facecolor="#2563eb", edgecolor="#0f172a", label="Baseline 2 (Ali et al.)"),
         Patch(facecolor="#d97706", edgecolor="#0f172a", label="Proposed: Enh_MiniLM (Ours)"),
@@ -387,9 +389,9 @@ TRACK_COLS_8 = [
     ("B2", False, "B2\nRaw"),
     ("B2", True, "B2\nS-T"),
     ("Enh_MiniLM", False, "MiniLM\nRaw"),
-    ("Enh_MiniLM", True, "MiniLM\nS-T"),
+    ("Enh_MiniLM", True, "MiniLM\nMod S-T"),
     ("Enh_MPNet", False, "MPNet\nRaw"),
-    ("Enh_MPNet", True, "MPNet\nS-T"),
+    ("Enh_MPNet", True, "MPNet\nMod S-T"),
 ]
 
 
@@ -417,7 +419,7 @@ def plot_fig4_classifier_heatmap_all_datasets() -> Path:
         df = pd.read_csv(RESULTS_DIR / f"full_suite_{ds_key}.csv")
         df["alg_norm"] = df["algorithm"].map(normalize_alg_name)
         df["col_key"] = df.apply(
-            lambda r: f"{'MiniLM' if r['track']=='Enh_MiniLM' else ('MPNet' if r['track']=='Enh_MPNet' else r['track'])} {'S-T' if bool(r['smote_tomek']) else 'Raw'}",
+            lambda r: f"{'MiniLM' if r['track']=='Enh_MiniLM' else ('MPNet' if r['track']=='Enh_MPNet' else r['track'])} {('Mod S-T' if r['track'].startswith('Enh_') else 'S-T') if bool(r['smote_tomek']) else 'Raw'}",
             axis=1,
         )
         piv_acc = df.pivot(index="alg_norm", columns="col_key", values="acc_mean").reindex(index=ALG_ORDER, columns=col_keys)
@@ -584,7 +586,7 @@ def plot_fig5_smote_tomek_ablation_delta() -> Path:
     cmap_div = plt.cm.RdYlGn.copy()
     cmap_div.set_bad(color="#e2e8f0")
     im1 = ax1.imshow(mean_d_acc, cmap=cmap_div, aspect="auto", vmin=-15.0, vmax=15.0)
-    ax1.set_title("(a) Mean ΔAccuracy (pp): S-T minus Raw\n(Averaged Across All 5 Datasets)", pad=10)
+    ax1.set_title("(a) Mean ΔAccuracy (pp): Resampled − Raw\n(S-T for B1/B2 · Mod S-T for Ours)", pad=10)
     ax1.set_xticks(np.arange(4))
     ax1.set_xticklabels(trk_short, fontsize=8.8, fontweight="bold")
     ax1.set_yticks(np.arange(len(ALG_SHORT)))
@@ -602,7 +604,7 @@ def plot_fig5_smote_tomek_ablation_delta() -> Path:
 
     # Panel (b): Mean Delta MCC across 5 datasets
     im2 = ax2.imshow(mean_d_mcc, cmap=cmap_div, aspect="auto", vmin=-0.12, vmax=0.12)
-    ax2.set_title("(b) Mean ΔMCC: S-T minus Raw\n(Averaged Across All 5 Datasets)", pad=10)
+    ax2.set_title("(b) Mean ΔMCC: Resampled − Raw\n(S-T for B1/B2 · Mod S-T for Ours)", pad=10)
     ax2.set_xticks(np.arange(4))
     ax2.set_xticklabels(trk_short, fontsize=8.8, fontweight="bold")
     ax2.set_yticks(np.arange(len(ALG_SHORT)))
@@ -629,8 +631,8 @@ def plot_fig5_smote_tomek_ablation_delta() -> Path:
     ax3.set_yticklabels([f"{r['dataset']}\n({r['win_alg']})" for _, r in cdf.iterrows()], fontsize=9.0, fontweight="bold")
     ax3.invert_yaxis()
     ax3.set_xlim(-3.2, 9.6)
-    ax3.set_xlabel("Improvement with SMOTE-Tomek (S-T minus Raw)", fontsize=9.5)
-    ax3.set_title("(c) Champion Enh_MPNet Gain From SMOTE-Tomek\n(Per-Dataset Winner Ablation)", pad=10)
+    ax3.set_xlabel("Improvement with Mod S-T (Mod S-T minus Raw)", fontsize=9.5)
+    ax3.set_title("(c) Champion Enh_MPNet Gain From Mod S-T\n(Per-Dataset Winner Ablation)", pad=10)
     ax3.grid(axis="x", linestyle="--", alpha=0.35, zorder=0)
     ax3.legend(loc="lower right", frameon=True, facecolor="#f8fafc", edgecolor="#cbd5e1", fontsize=8.8)
 
@@ -841,9 +843,9 @@ def plot_fig7_nemenyi_critical_difference() -> Path:
 
     # Split top 4 (proposed, left-routed) and bottom 4 (baselines, right-routed) cleanly
     track_palette = {
-        "Enh_MPNet S-T": "#0f766e",
+        "Enh_MPNet Mod S-T": "#0f766e",
         "Enh_MPNet Raw": "#0d9488",
-        "Enh_MiniLM S-T": "#d97706",
+        "Enh_MiniLM Mod S-T": "#d97706",
         "Enh_MiniLM Raw": "#f59e0b",
         "B2 S-T": "#2563eb",
         "B2 Raw": "#60a5fa",
@@ -1350,7 +1352,7 @@ def plot_fig9_confusion_matrix_promise() -> Path:
     ax1.set_yticklabels([f"{c} (n={s})" for c, s in zip(classes, cm.sum(axis=1))], fontsize=8.8, fontweight="bold")
     ax1.set_xlabel("Predicted Requirement Class", fontweight="bold")
     ax1.set_ylabel("True Requirement Class (Support)", fontweight="bold")
-    ax1.set_title("(a) 12-Class Out-of-Fold Confusion Matrix (Enh_MPNet + S-T)", loc="left", pad=10)
+    ax1.set_title("(a) 12-Class Out-of-Fold Confusion Matrix (Enh_MPNet + Full S-T)", loc="left", pad=10)
 
     for i in range(len(classes)):
         for j in range(len(classes)):
