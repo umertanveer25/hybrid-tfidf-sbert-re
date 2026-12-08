@@ -9,6 +9,11 @@ Tested environment:
 - **Verified Packages:** `numpy==1.26.4`, `pandas==2.2.3`, `scipy==1.13.1`, `scikit-learn==1.6.1`, `imbalanced-learn==0.14.0`, `sentence-transformers==3.3.1`, `matplotlib==3.10.1`, `joblib==1.4.2`
 
 ```bash
+# Exact tested dependency versions (recommended for exact artifact reproduction)
+pip install -r requirements-lock.txt
+pip install -e .
+
+# Or flexible minimum bounds
 pip install -r requirements.txt
 pip install -e .
 ```
@@ -51,6 +56,21 @@ Re-evaluates per-dataset out-of-fold predictions for champion tracks to compute 
 
 ```bash
 python scripts/run_significance.py --jobs 10
+```
+
+## 5. Deep Audits (`PROMISE_exp` Ablation, Nested CV, 10×10 Repeated CV, Cost, Error & Per-Class F1)
+
+Every audit CSV in `results/` is reproducible via two standalone scripts:
+
+```bash
+# Component ablation, 10x5 nested CV, cost profiling, 12x12 confusion matrix, error pairs, top features, & classwise F1
+python scripts/run_ablation_and_audits.py --only all
+
+# Or individual stages: --only ablation | nested | cost | error | classwise
+python scripts/run_ablation_and_audits.py --only ablation
+
+# Train-validation overfitting gap + 10-repeat x 10-fold unseen CV (100 folds)
+python scripts/run_overfitting_and_repeated_cv.py
 ```
 
 ## Methodological & Reproducibility Notes

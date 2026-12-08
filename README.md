@@ -401,10 +401,10 @@ hybrid-tfidf-sbert-re/
 ```bash
 git clone https://github.com/umertanveer25/hybrid-tfidf-sbert-re.git
 cd hybrid-tfidf-sbert-re
-pip install -r requirements.txt
+pip install -r requirements-lock.txt
 pip install -e .
 
-# 1. Verify datasets, leak-free fold isolation, statistical tests, and CSV completeness
+# 1. Verify datasets, leak-free fold isolation, CLI scripts, statistical tests, and CSV completeness
 pytest -v
 
 # 2. Print & export paired Raw vs. SMOTE-Tomek summary tables across all 5 datasets
@@ -416,7 +416,11 @@ python scripts/run_significance.py --level2-only
 # 4. Re-run benchmark on any dataset (or `--dataset all`)
 python scripts/run_full_benchmark.py --dataset PROMISE_exp --jobs 8
 
-# 5. Regenerate all 600 DPI caption-free publication figures
+# 5. Re-run PROMISE_exp ablation, 10x5 nested CV, 10x10 repeated CV, overfitting & interpretability audits
+python scripts/run_ablation_and_audits.py --only all
+python scripts/run_overfitting_and_repeated_cv.py
+
+# 6. Regenerate all 600 DPI caption-free publication figures
 python scripts/generate_figures.py --only all
 ```
 

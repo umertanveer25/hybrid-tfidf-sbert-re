@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -13,6 +14,8 @@ from hybrid_re import ALG_ORDER, DATASET_SPECS, RESULTS_DIR, normalize_alg_name
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Print paired Raw vs S-T tables and export champion_summary_5datasets.csv.")
+    parser.parse_args()
     summary_rows = []
     for ds_name in DATASET_SPECS:
         df = pd.read_csv(RESULTS_DIR / f"full_suite_{ds_name}.csv")
