@@ -1,0 +1,3 @@
+backbone,sbert_param_mb,sbert_load_s,tfidf_train_s,tfidf_infer_s,sbert_train_s,sbert_infer_s,modsmote_s,linearsvc_train_s,linearsvc_infer_s,total_train_s,total_infer_s
+all-MiniLM-L6-v2,86.6,1.3,0.25,0.034,3.19,0.377,2.0,0.458,0.0029,5.89,0.414
+all-mpnet-base-v2,417.7,0.66,0.269,0.0244,19.54,2.414,2.02,0.714,0.0025,22.54,2.441

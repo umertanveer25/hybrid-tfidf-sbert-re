@@ -1,0 +1,7 @@
+model,train_acc,val_acc_mean,val_acc_std,train_val_gap_pp,val_f1_mean,val_mcc_mean
+B1: TF-IDF + ST (LR),99.57,76.99,2.15,22.58,75.66,0.6892
+B2: TF-IDF(1000)+MiniLM (SVM Linear),98.69,80.39,2.54,18.31,78.89,0.7327
+Enh MiniLM NoSMOTE (LinearSVC C=1.5),99.9,82.56,1.74,17.34,80.95,0.7636
+Enh MiniLM ModSMOTE (LinearSVC C=2.5),99.77,83.08,1.32,16.7,81.92,0.7718
+Enh MPNet NoSMOTE (LinearSVC C=1.5),99.9,84.11,2.27,15.79,82.79,0.7848
+Enh MPNet ModSMOTE (LinearSVC C=1.0),99.59,85.35,2.3,14.24,84.48,0.8027

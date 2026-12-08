@@ -1,0 +1,9 @@
+step,acc_mean,acc_std,w_f1_mean,m_f1_mean,bal_acc_mean,mcc_mean,mcc_std
+"1. Baseline 2 Exact: TF-IDF(1000,eng) + MiniLM + SVC(C=1)",80.39,2.54,78.89,62.94,61.31,0.7327,0.0369
+"2. + Domain TF-IDF (keep stop-words, 1-2 grams, sublinear)",82.04,2.91,80.42,65.71,64.47,0.7557,0.0404
+3. + Char n-grams (char_wb 3-5),82.45,3.18,80.9,66.44,65.0,0.7614,0.0446
+4. + L2-Normalized Hybrid Fusion (LinearSVC C=1.0),81.73,2.16,80.09,63.95,62.82,0.7518,0.0299
+"5. + SMOTE-Tomek (k=3, Full) [MiniLM, LinearSVC C=1.5]",82.87,2.12,82.06,67.71,68.0,0.7708,0.027
+6. + ModSMOTE-Tomek + Weight(1.2:1) + C=2.5 [MiniLM],83.08,1.32,81.92,65.9,65.77,0.7718,0.0182
+7. + Upgraded SBERT (all-mpnet-base-v2) + FullSMOTE [C=1.0],85.45,2.51,84.71,72.79,73.02,0.8049,0.0343
+8. + Upgraded SBERT (all-mpnet-base-v2) + ModSMOTE [C=1.0],85.35,2.3,84.48,72.21,71.69,0.8027,0.031

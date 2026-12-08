@@ -1,0 +1,21 @@
+dataset,track,best_acc,acc_std,acc_mode,acc_algorithm,best_mcc,mcc_mode,mcc_algorithm
+PROMISE_exp,B1,77.82,2.51,S-T,SVM Linear (C=1.0),0.6959,S-T,SVM Linear (C=1.0)
+PROMISE_exp,B2,80.81,2.31,S-T,Logistic Regression (Tuned),0.7443,S-T,Logistic Regression (C=1.0)
+PROMISE_exp,Enh_MiniLM,82.56,1.68,S-T,LinearSVC (C=2.0),0.7653,S-T,LinearSVC (C=2.0)
+PROMISE_exp,Enh_MPNet,85.14,1.86,S-T,LinearSVC (C=1.5),0.7997,S-T,LinearSVC (C=1.5)
+DOSSPRE,B1,77.05,2.72,Raw,LinearSVC (C=1.5),0.5947,Raw,LinearSVC (C=1.5)
+DOSSPRE,B2,80.31,2.45,Raw,SVM Linear (C=1.0),0.6605,Raw,SVM Linear (C=1.0)
+DOSSPRE,Enh_MiniLM,80.39,2.51,Raw,Logistic Regression (Tuned),0.662,S-T,Logistic Regression (Tuned)
+DOSSPRE,Enh_MPNet,81.83,2.5,S-T,Logistic Regression (Tuned),0.692,S-T,Logistic Regression (Tuned)
+FR_NFR,B1,88.4,1.26,Raw,SVM RBF (C=1.0),0.7407,Raw,SVM RBF (C=1.0)
+FR_NFR,B2,89.34,1.66,S-T,SVM RBF (C=1.0),0.7627,S-T,SVM RBF (C=1.0)
+FR_NFR,Enh_MiniLM,89.68,1.5,Raw,SVM RBF (C=1.0),0.7699,Raw,SVM RBF (C=1.0)
+FR_NFR,Enh_MPNet,90.13,0.95,S-T,SVM RBF (C=1.0),0.7807,S-T,SVM RBF (C=1.0)
+FNFC,B1,90.14,0.33,Raw,LinearSVC (C=1.5),0.5817,S-T,SVM Linear (C=1.0)
+FNFC,B2,90.33,0.34,Raw,SVM Linear (C=1.0),0.6019,S-T,Logistic Regression (Tuned)
+FNFC,Enh_MiniLM,91.18,0.65,S-T,RidgeClassifier (alpha=1.0),0.6402,S-T,RidgeClassifier (alpha=1.0)
+FNFC,Enh_MPNet,91.39,0.65,S-T,RidgeClassifier (alpha=1.0),0.6477,S-T,RidgeClassifier (alpha=1.0)
+Medical_Req,B1,99.38,1.25,Raw,Decision Tree,0.9879,Raw,Decision Tree
+Medical_Req,B2,99.06,2.0,S-T,Random Forest,0.9821,S-T,Random Forest
+Medical_Req,Enh_MiniLM,99.38,1.25,Raw,Logistic Regression (C=1.0),0.9879,Raw,Logistic Regression (C=1.0)
+Medical_Req,Enh_MPNet,99.06,1.43,Raw,SVM RBF (C=1.0),0.9818,Raw,SVM RBF (C=1.0)

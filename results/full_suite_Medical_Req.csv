@@ -1,0 +1,111 @@
+dataset,track,smote_tomek,algorithm,acc_mean,acc_std,w_f1_mean,m_f1_mean,bal_acc_mean,mcc_mean,mcc_std,time_s
+Medical_Req,B1,False,Decision Tree,99.38,1.25,99.38,99.37,99.39,0.9879,0.0243,0.1
+Medical_Req,B1,False,Random Forest,98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,3.5
+Medical_Req,B1,False,SVM Linear (C=1.0),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.2
+Medical_Req,B1,False,SVM RBF (C=1.0),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.2
+Medical_Req,B1,False,Naive Bayes (MNB),98.12,2.07,98.12,98.12,98.12,0.9639,0.0396,0.1
+Medical_Req,B1,False,Logistic Regression (C=1.0),98.44,1.56,98.44,98.44,98.46,0.9697,0.0303,0.1
+Medical_Req,B1,False,Logistic Regression (Tuned),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.1
+Medical_Req,B1,False,KNN (k=3),95.31,3.76,95.31,95.31,95.35,0.9085,0.0739,0.1
+Medical_Req,B1,False,KNN (k=5),96.56,3.81,96.55,96.55,96.56,0.933,0.0745,0.1
+Medical_Req,B1,False,KNN (k=7),96.56,4.06,96.55,96.55,96.58,0.934,0.0779,0.1
+Medical_Req,B1,False,AdaBoost,98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,1.4
+Medical_Req,B1,False,LinearSVC (C=1.5),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.1
+Medical_Req,B1,False,RidgeClassifier (alpha=1.0),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.6
+Medical_Req,B1,True,Decision Tree,99.06,1.43,99.06,99.06,99.08,0.9818,0.0278,0.1
+Medical_Req,B1,True,Random Forest,98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,3.7
+Medical_Req,B1,True,SVM Linear (C=1.0),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.2
+Medical_Req,B1,True,SVM RBF (C=1.0),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.2
+Medical_Req,B1,True,Naive Bayes (MNB),98.12,2.07,98.12,98.12,98.12,0.9639,0.0396,0.1
+Medical_Req,B1,True,Logistic Regression (C=1.0),98.44,1.56,98.44,98.44,98.46,0.9697,0.0303,0.1
+Medical_Req,B1,True,Logistic Regression (Tuned),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.1
+Medical_Req,B1,True,KNN (k=3),95.62,3.19,95.61,95.61,95.66,0.9156,0.0611,0.1
+Medical_Req,B1,True,KNN (k=5),96.25,3.64,96.24,96.24,96.29,0.9278,0.0706,0.1
+Medical_Req,B1,True,KNN (k=7),96.56,4.06,96.55,96.55,96.58,0.934,0.0779,0.1
+Medical_Req,B1,True,AdaBoost,98.44,2.1,98.43,98.43,98.46,0.97,0.04,1.4
+Medical_Req,B1,True,LinearSVC (C=1.5),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.1
+Medical_Req,B1,True,RidgeClassifier (alpha=1.0),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.5
+Medical_Req,B2,False,Decision Tree,97.5,2.34,97.5,97.5,97.52,0.9514,0.0455,0.4
+Medical_Req,B2,False,Random Forest,98.75,2.07,98.75,98.75,98.77,0.9761,0.0395,4.0
+Medical_Req,B2,False,SVM Linear (C=1.0),98.12,2.5,98.12,98.12,98.14,0.9643,0.0474,0.2
+Medical_Req,B2,False,SVM RBF (C=1.0),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.3
+Medical_Req,B2,False,Naive Bayes (GaussianNB),87.81,6.16,87.74,87.75,87.9,0.7649,0.1179,0.1
+Medical_Req,B2,False,MultinomialNB (MinMax),98.12,1.53,98.12,98.12,98.14,0.9636,0.0297,0.2
+Medical_Req,B2,False,Logistic Regression (C=1.0),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.3
+Medical_Req,B2,False,Logistic Regression (Tuned),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.3
+Medical_Req,B2,False,KNN (k=3),97.5,2.34,97.5,97.5,97.5,0.9514,0.0455,0.6
+Medical_Req,B2,False,KNN (k=5),96.56,2.95,96.56,96.56,96.56,0.9321,0.0587,0.6
+Medical_Req,B2,False,KNN (k=7),97.5,2.34,97.5,97.5,97.5,0.9507,0.0466,0.6
+Medical_Req,B2,False,AdaBoost,98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,8.9
+Medical_Req,B2,False,LinearSVC (C=1.5),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.3
+Medical_Req,B2,False,RidgeClassifier (alpha=1.0),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.5
+Medical_Req,B2,True,Decision Tree,98.12,1.53,98.12,98.12,98.14,0.9636,0.0297,0.3
+Medical_Req,B2,True,Random Forest,99.06,2.0,99.06,99.06,99.06,0.9821,0.038,3.8
+Medical_Req,B2,True,SVM Linear (C=1.0),98.44,2.1,98.43,98.43,98.46,0.97,0.04,0.2
+Medical_Req,B2,True,SVM RBF (C=1.0),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.4
+Medical_Req,B2,True,Naive Bayes (GaussianNB),87.81,6.16,87.74,87.75,87.9,0.7649,0.1179,0.1
+Medical_Req,B2,True,MultinomialNB (MinMax),98.44,1.56,98.44,98.44,98.46,0.9697,0.0303,0.2
+Medical_Req,B2,True,Logistic Regression (C=1.0),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.2
+Medical_Req,B2,True,Logistic Regression (Tuned),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.4
+Medical_Req,B2,True,KNN (k=3),97.19,2.19,97.18,97.18,97.19,0.9454,0.0426,0.6
+Medical_Req,B2,True,KNN (k=5),96.56,2.95,96.56,96.56,96.56,0.9321,0.0587,0.7
+Medical_Req,B2,True,KNN (k=7),97.5,2.34,97.5,97.5,97.5,0.9507,0.0466,0.6
+Medical_Req,B2,True,AdaBoost,98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,9.5
+Medical_Req,B2,True,LinearSVC (C=1.5),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.3
+Medical_Req,B2,True,RidgeClassifier (alpha=1.0),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.5
+Medical_Req,Enh_MiniLM,False,Decision Tree,97.5,1.88,97.5,97.5,97.52,0.9518,0.0358,0.6
+Medical_Req,Enh_MiniLM,False,Random Forest,98.44,2.1,98.43,98.43,98.46,0.97,0.04,4.2
+Medical_Req,Enh_MiniLM,False,SVM Linear (C=1.0),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.6
+Medical_Req,Enh_MiniLM,False,SVM RBF (C=1.0),99.06,1.43,99.06,99.06,99.08,0.9818,0.0278,1.2
+Medical_Req,Enh_MiniLM,False,Naive Bayes (GaussianNB),98.12,2.86,98.12,98.12,98.12,0.9645,0.0532,0.2
+Medical_Req,Enh_MiniLM,False,MultinomialNB (MinMax),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.3
+Medical_Req,Enh_MiniLM,False,Logistic Regression (C=1.0),99.38,1.25,99.37,99.37,99.38,0.9879,0.0243,0.4
+Medical_Req,Enh_MiniLM,False,Logistic Regression (Tuned),99.06,1.43,99.06,99.06,99.08,0.9818,0.0278,0.6
+Medical_Req,Enh_MiniLM,False,KNN (k=3),98.12,2.07,98.12,98.12,98.14,0.9639,0.0396,1.2
+Medical_Req,Enh_MiniLM,False,KNN (k=5),98.75,1.53,98.75,98.75,98.75,0.9757,0.0297,0.8
+Medical_Req,Enh_MiniLM,False,KNN (k=7),97.81,2.0,97.81,97.81,97.83,0.9572,0.0396,0.8
+Medical_Req,Enh_MiniLM,False,AdaBoost,98.44,2.1,98.43,98.43,98.46,0.97,0.04,8.7
+Medical_Req,Enh_MiniLM,False,LinearSVC (C=2.0),99.06,1.43,99.06,99.06,99.08,0.9818,0.0278,0.1
+Medical_Req,Enh_MiniLM,False,RidgeClassifier (alpha=1.0),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.1
+Medical_Req,Enh_MiniLM,True,Decision Tree,98.12,2.07,98.12,98.12,98.14,0.9639,0.0396,0.2
+Medical_Req,Enh_MiniLM,True,Random Forest,98.44,2.1,98.43,98.43,98.46,0.97,0.04,0.6
+Medical_Req,Enh_MiniLM,True,SVM Linear (C=1.0),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.2
+Medical_Req,Enh_MiniLM,True,SVM RBF (C=1.0),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.4
+Medical_Req,Enh_MiniLM,True,Naive Bayes (GaussianNB),98.12,2.86,98.12,98.12,98.12,0.9645,0.0532,0.1
+Medical_Req,Enh_MiniLM,True,MultinomialNB (MinMax),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.1
+Medical_Req,Enh_MiniLM,True,Logistic Regression (C=1.0),99.38,1.25,99.37,99.37,99.38,0.9879,0.0243,0.1
+Medical_Req,Enh_MiniLM,True,Logistic Regression (Tuned),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.1
+Medical_Req,Enh_MiniLM,True,KNN (k=3),97.81,2.0,97.81,97.81,97.83,0.9579,0.0382,0.1
+Medical_Req,Enh_MiniLM,True,KNN (k=5),98.44,1.56,98.44,98.44,98.44,0.9697,0.0303,0.1
+Medical_Req,Enh_MiniLM,True,KNN (k=7),97.81,2.0,97.81,97.81,97.83,0.9572,0.0396,0.1
+Medical_Req,Enh_MiniLM,True,AdaBoost,98.44,2.1,98.43,98.43,98.46,0.97,0.04,3.8
+Medical_Req,Enh_MiniLM,True,LinearSVC (C=2.0),98.44,1.56,98.44,98.44,98.46,0.9697,0.0303,0.1
+Medical_Req,Enh_MiniLM,True,RidgeClassifier (alpha=1.0),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.1
+Medical_Req,Enh_MPNet,False,Decision Tree,98.12,2.07,98.12,98.12,98.14,0.9639,0.0396,0.4
+Medical_Req,Enh_MPNet,False,Random Forest,98.44,2.1,98.43,98.43,98.46,0.97,0.04,1.6
+Medical_Req,Enh_MPNet,False,SVM Linear (C=1.0),98.12,2.07,98.12,98.12,98.14,0.9639,0.0396,0.4
+Medical_Req,Enh_MPNet,False,SVM RBF (C=1.0),99.06,1.43,99.06,99.06,99.06,0.9818,0.0278,0.7
+Medical_Req,Enh_MPNet,False,Naive Bayes (GaussianNB),98.12,2.86,98.12,98.12,98.12,0.9645,0.0532,0.1
+Medical_Req,Enh_MPNet,False,MultinomialNB (MinMax),99.06,1.43,99.06,99.06,99.06,0.9818,0.0278,0.1
+Medical_Req,Enh_MPNet,False,Logistic Regression (C=1.0),98.75,2.07,98.75,98.75,98.75,0.9761,0.0395,0.1
+Medical_Req,Enh_MPNet,False,Logistic Regression (Tuned),98.75,2.07,98.75,98.75,98.75,0.9761,0.0395,0.2
+Medical_Req,Enh_MPNet,False,KNN (k=3),98.44,1.56,98.44,98.44,98.46,0.9697,0.0303,0.8
+Medical_Req,Enh_MPNet,False,KNN (k=5),98.44,1.56,98.44,98.44,98.46,0.9697,0.0303,0.9
+Medical_Req,Enh_MPNet,False,KNN (k=7),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.8
+Medical_Req,Enh_MPNet,False,AdaBoost,99.06,1.43,99.06,99.06,99.08,0.9818,0.0278,14.0
+Medical_Req,Enh_MPNet,False,LinearSVC (C=1.5),98.12,2.07,98.12,98.12,98.14,0.9639,0.0396,0.2
+Medical_Req,Enh_MPNet,False,RidgeClassifier (alpha=1.0),98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.1
+Medical_Req,Enh_MPNet,True,Decision Tree,97.81,2.0,97.81,97.81,97.83,0.9579,0.0382,0.2
+Medical_Req,Enh_MPNet,True,Random Forest,98.75,1.53,98.75,98.75,98.77,0.9757,0.0297,0.7
+Medical_Req,Enh_MPNet,True,SVM Linear (C=1.0),98.12,2.07,98.12,98.12,98.14,0.9639,0.0396,0.2
+Medical_Req,Enh_MPNet,True,SVM RBF (C=1.0),98.75,1.53,98.75,98.75,98.75,0.9757,0.0297,0.9
+Medical_Req,Enh_MPNet,True,Naive Bayes (GaussianNB),98.12,2.86,98.12,98.12,98.12,0.9645,0.0532,0.1
+Medical_Req,Enh_MPNet,True,MultinomialNB (MinMax),99.06,1.43,99.06,99.06,99.06,0.9818,0.0278,0.1
+Medical_Req,Enh_MPNet,True,Logistic Regression (C=1.0),98.75,2.07,98.75,98.75,98.75,0.9761,0.0395,0.1
+Medical_Req,Enh_MPNet,True,Logistic Regression (Tuned),98.44,2.1,98.43,98.43,98.44,0.97,0.04,0.2
+Medical_Req,Enh_MPNet,True,KNN (k=3),98.44,2.1,98.43,98.43,98.46,0.97,0.04,0.2
+Medical_Req,Enh_MPNet,True,KNN (k=5),97.81,1.43,97.81,97.81,97.83,0.9575,0.0278,0.2
+Medical_Req,Enh_MPNet,True,KNN (k=7),97.81,1.43,97.81,97.81,97.83,0.9575,0.0278,0.2
+Medical_Req,Enh_MPNet,True,AdaBoost,98.44,2.1,98.43,98.43,98.46,0.97,0.04,10.8
+Medical_Req,Enh_MPNet,True,LinearSVC (C=1.5),98.12,2.07,98.12,98.12,98.14,0.9639,0.0396,0.2
+Medical_Req,Enh_MPNet,True,RidgeClassifier (alpha=1.0),98.44,1.56,98.44,98.44,98.46,0.9697,0.0303,0.1

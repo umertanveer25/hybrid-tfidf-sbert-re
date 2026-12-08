@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "hybrid-tfidf-sbert-re: Leak-Free Dual-TF-IDF + Frozen SBERT + Moderated SMOTE-Tomek for Imbalanced Software Requirements Classification"
+message: "If you use this benchmark suite, results, or code in your research, please cite this repository."
+type: software
+authors:
+  - family-names: "Tanveer"
+    given-names: "Umer"
+repository-code: "https://github.com/umertanveer25/hybrid-tfidf-sbert-re"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-08"
+keywords:
+  - requirements-engineering
+  - non-functional-requirements
+  - sbert
+  - tf-idf
+  - smote-tomek
+  - friedman-nemenyi

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hybrid-tfidf-sbert-re"
+version = "1.0.0"
+description = "Leak-Free Dual-TF-IDF + Frozen SBERT + Moderated SMOTE-Tomek Benchmark for Imbalanced Software Requirements Classification"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Umer Tanveer" }]
+keywords = ["requirements-engineering", "nlp", "sbert", "tf-idf", "smote-tomek", "imbalanced-classification"]
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "scipy>=1.13",
+    "scikit-learn>=1.5",
+    "imbalanced-learn>=0.13",
+    "sentence-transformers>=3.0",
+    "matplotlib>=3.9",
+    "joblib>=1.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
