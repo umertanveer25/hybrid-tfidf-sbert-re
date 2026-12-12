@@ -5,6 +5,7 @@
 [![SBERT](https://img.shields.io/badge/SBERT-all--mpnet--base--v2%20%7C%20MiniLM-0F766E)](https://www.sbert.net/)
 [![Evaluations](https://img.shields.io/badge/Benchmark-550%20Evaluations%20%7C%205%20Datasets-2563EB)](results/)
 [![Figures](https://img.shields.io/badge/Figures-600%20DPI%20Ready-059669)](figures/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25124174.svg)](https://doi.org/10.5281/zenodo.25124174)
 [![License: MIT](https://img.shields.io/badge/License-MIT-10B981.svg)](LICENSE)
 
 A **strictly leak-free, reproducible, multi-benchmark framework** for Functional (FR) and fine-grained Non-Functional Requirements (NFR) classification under severe class imbalance (up to **670:1** imbalance ratio). Without any transformer fine-tuning or test-fold contamination, this framework establishes clear, statistically validated state-of-the-art margins over prior TF-IDF and Hybrid TF-IDF + SBERT baselines across **5 public Software Requirements Engineering (RE) benchmarks** (`15,751` total requirements), **8 experimental tracks (`Raw` vs. `SMOTE-Tomek`)**, and **14 classical machine learning classifiers** (**550 total model evaluations**).
@@ -420,7 +421,10 @@ python scripts/run_full_benchmark.py --dataset PROMISE_exp --jobs 8
 python scripts/run_ablation_and_audits.py --only all
 python scripts/run_overfitting_and_repeated_cv.py
 
-# 6. Regenerate all 600 DPI caption-free publication figures
+# 6. Re-run direct Enh_MPNet Raw vs. Full SMOTE-Tomek (1:1) vs. Mod S-T isolation across 14 classifiers
+python scripts/run_smote_tomek_comparison.py --jobs 8
+
+# 7. Regenerate all 600 DPI caption-free publication figures
 python scripts/generate_figures.py --only all
 ```
 
@@ -428,15 +432,17 @@ See [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) for complete hardware/software de
 
 ### Citation
 
-If you build on this benchmark, codebase, or methodology, please cite using [`CITATION.cff`](CITATION.cff):
+If you build on this benchmark, codebase, or methodology, please cite using [`CITATION.cff`](CITATION.cff) or the archival Zenodo DOI ([`10.5281/zenodo.25124174`](https://doi.org/10.5281/zenodo.25124174)):
 
 ```bibtex
 @software{tanveer2026hybrid_re,
   author       = {Tanveer, Umer},
   title        = {hybrid-tfidf-sbert-re: Leak-Free Dual-TF-IDF + Frozen SBERT with Moderated SMOTE-Tomek for Imbalanced Software Requirements Classification},
   year         = {2026},
+  publisher    = {Zenodo},
   version      = {1.0.0},
-  url          = {https://github.com/umertanveer25/hybrid-tfidf-sbert-re}
+  doi          = {10.5281/zenodo.25124174},
+  url          = {https://doi.org/10.5281/zenodo.25124174}
 }
 ```
 

@@ -5,10 +5,12 @@ type: software
 authors:
   - family-names: "Tanveer"
     given-names: "Umer"
+doi: "10.5281/zenodo.25124174"
+url: "https://doi.org/10.5281/zenodo.25124174"
 repository-code: "https://github.com/umertanveer25/hybrid-tfidf-sbert-re"
 license: MIT
 version: "1.0.0"
-date-released: "2026-12-08"
+date-released: "2026-12-12"
 keywords:
   - requirements-engineering
   - non-functional-requirements

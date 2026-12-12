@@ -12,6 +12,7 @@ EXPECTED_SCRIPTS = [
     "scripts/run_significance.py",
     "scripts/run_ablation_and_audits.py",
     "scripts/run_overfitting_and_repeated_cv.py",
+    "scripts/run_smote_tomek_comparison.py",
     "scripts/export_summary_tables.py",
     "scripts/generate_figures.py",
 ]

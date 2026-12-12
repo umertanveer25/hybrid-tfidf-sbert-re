@@ -1,8 +1,11 @@
 """Verify zero data leakage across CV split boundaries and bounded SMOTE behavior."""
 
 import numpy as np
+from imblearn.pipeline import make_pipeline
+from sklearn.base import clone
+from sklearn.svm import LinearSVC
 
-from hybrid_re import get_models, make_moderated_strategy, prepare_fold
+from hybrid_re import ModSMOTETomek, get_models, make_moderated_strategy, prepare_fold
 
 
 def test_moderated_smote_caps_extreme_imbalance():
@@ -12,6 +15,26 @@ def test_moderated_smote_caps_extreme_imbalance():
     assert strat[1] == 20
     assert 2 not in strat  # 150 >= cap(90) -> never oversampled
     assert 0 not in strat
+
+
+def test_mod_smote_tomek_sampler_sklearn_pipeline_compatible():
+    rng = np.random.default_rng(11)
+    X = rng.normal(size=(120, 12)).astype(np.float32)
+    y = np.array([0] * 100 + [1] * 15 + [2] * 5)
+
+    sampler = ModSMOTETomek(target_floor=40, cap_ratio=0.45, growth_cap=3.0, random_state=42)
+    X_res, y_res = sampler.fit_resample(X, y)
+    counts = dict(zip(*np.unique(y_res, return_counts=True)))
+    # Tomek link cleaning can trim 0-2 majority/boundary points, so minority targets stay bounded <= 45
+    assert 15 < counts[1] <= 45
+    assert 5 < counts[2] <= 40
+    assert len(y_res) < 300  # strictly bounded below full 1:1 100*3=300 flooding
+
+    pipe = make_pipeline(sampler, LinearSVC(random_state=42))
+    cloned = clone(pipe)
+    cloned.fit(X, y)
+    preds = cloned.predict(X[:10])
+    assert preds.shape == (10,)
 
 
 def test_fold_isolation_no_validation_oversampling_or_leakage():
