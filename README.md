@@ -258,6 +258,22 @@ Evaluating both `Raw` and `S-T` across all 14 algorithms explains *when* resampl
 2. **`Mod S-T` Eliminates `AdaBoost` Collapse:** Unmoderated oversampling in `B1`/`B2` floods majority regions and causes `AdaBoost` to collapse (`-6.98 pp` and `-6.27 pp` mean accuracy), whereas bounded `Enh_MiniLM Mod S-T` (`+0.92 pp`, `+0.053` MCC) and `Enh_MPNet Mod S-T` (`+1.14 pp`, `+0.054` MCC) remain stable and positive.
 3. **Why Distance-Based `KNN` Degrades Under SMOTE-Tomek (`-11.8` to `-22.4 pp`):** Interpolating dense minority points creates synthetic clusters inside majority feature space, causing local $k$-nearest neighbors to over-predict minority labels during majority test queries. Pairwise margin models (`LinearSVC`, `Ridge`, `LogReg`) should always be paired with SMOTE-Tomek rather than unweighted `KNN`.
 
+### 6.1 Same-Feature Isolation: `Raw` vs. Unmoderated `Full S-T (1:1)` vs. `Mod S-T` (All 14 Classifiers)
+Source: [`results/mod_st_vs_full_st_comparison.csv`](results/mod_st_vs_full_st_comparison.csv) (`Enh_MPNet`, identical CV folds and features, varying only the resampling policy):
+
+| Dataset (14 Classifiers) | Metric / Speed | `Raw` | `Full S-T (1:1)` | `Mod S-T` | `Mod S-T` Wins vs. `Full S-T` |
+|---|---|---:|---:|---:|---|
+| **`PROMISE_exp`** | Mean Accuracy | `72.16%` | `71.73%` | **`73.37%`** | **`8 / 14`** |
+| **`PROMISE_exp`** | Mean MCC | `0.6087` | `0.6350` | **`0.6423`** | **`8 / 14`** |
+| **`PROMISE_exp`** | Mean Macro-F1 | `48.26%` | **`57.10%`** | `55.94%` | `6 / 14` |
+| **`PROMISE_exp`** | Fold Prep Time | `41.5s` | `32.5s` | **`5.1s`** | `~6.4× faster` |
+| **`DOSSPRE`** | Mean Accuracy | **`73.78%`** | `66.13%` | `70.12%` | **`13 / 14`** (`+3.99 pp`) |
+| **`DOSSPRE`** | Mean MCC | `0.5238` | `0.5283` | **`0.5436`** | **`11 / 14`** |
+| **`DOSSPRE`** | Mean Macro-F1 | `48.08%` | **`53.43%`** | `53.15%` | `8 / 14` |
+| **`DOSSPRE`** | Fold Prep Time | `1.2s` | `61.5s` | **`6.9s`** | `~8.9× faster` |
+
+> **Takeaway:** Holding features fixed on `Enh_MPNet`, `Mod S-T` outperforms unmoderated `Full S-T (1:1)` on mean Accuracy (`8/14` on `PROMISE_exp`; `13/14` on `DOSSPRE`) and mean MCC (`8/14`; `11/14`), lifts top `LinearSVC (C=1.5)` on `PROMISE_exp` to **`85.24%` Acc / `71.95%` M-F1 / `0.8012` MCC**, and prevents `DOSSPRE` KNN (`47.50% → 53.20%`) and AdaBoost (`46.05% → 65.27%`) collapse at **`6.4×–8.9×`** lower resampling cost.
+
 ---
 
 ## 7. Component Ablation, Nested CV, Overfitting & Cost Audits
@@ -272,9 +288,9 @@ Source: [`results/ablation_study.csv`](results/ablation_study.csv)
 | 3. + Character n-grams (`char_wb` 3–5g, `0.7×`) | `82.45 ± 3.18` | 80.90 | 66.44 | 65.00 | `0.7614 ± 0.0446` |
 | 4. + Joint $\ell_2$-Normalized Fusion (`LinearSVC C=1.0`) | `81.73 ± 2.16` | 80.09 | 63.95 | 62.82 | `0.7518 ± 0.0299` |
 | 5. + Full `SMOTE-Tomek` (`k=3`, `MiniLM`, `LinearSVC C=1.5`) | `82.87 ± 2.12` | 82.06 | 67.71 | 68.00 | `0.7708 ± 0.0270` |
-| 6. + `ModSMOTE-Tomek` + Weight(1.2:1) + `C=2.5` (`MiniLM`) | `83.08 ± 1.32` | 81.92 | 65.90 | 65.77 | `0.7718 ± 0.0182` |
-| **7. + Upgraded SBERT (`all-mpnet-base-v2`) + `FullSMOTE` (`C=1.0`)** | **`85.45 ± 2.51`** | **`84.71`** | **`72.79`** | **`73.02`** | **`0.8049 ± 0.0343`** |
-| **8. + Upgraded SBERT (`all-mpnet-base-v2`) + `ModSMOTE` (`C=1.0`)** | `85.35 ± 2.30` | 84.48 | 72.21 | 71.69 | `0.8027 ± 0.0310` |
+| 6. + `Mod S-T` + Weight(1.2:1) + `C=2.5` (`MiniLM`) | `83.08 ± 1.32` | 81.92 | 65.90 | 65.77 | `0.7718 ± 0.0182` |
+| **7. + Upgraded SBERT (`all-mpnet-base-v2`) + `Full S-T` (`C=1.0`)** | **`85.45 ± 2.51`** | **`84.71`** | **`72.79`** | **`73.02`** | **`0.8049 ± 0.0343`** |
+| **8. + Upgraded SBERT (`all-mpnet-base-v2`) + `Mod S-T` (`C=1.0`)** | `85.35 ± 2.30` | 84.48 | 72.21 | 71.69 | `0.8027 ± 0.0310` |
 
 <p align="center">
   <img src="figures/fig6_incremental_ablation_waterfall.png" alt="Incremental Component Ablation Waterfall and Multi-Metric Trajectory" width="96%"/>
@@ -294,8 +310,8 @@ Sources: [`nested_cv_results.csv`](results/nested_cv_results.csv), [`repeated_10
 |---|---:|---:|---:|---:|---:|---|
 | `B1`: TF-IDF + S-T (`LR`) | 99.57 | `76.99 ± 2.15` | `22.58` | — | — | — |
 | `B2`: TF-IDF(1k) + MiniLM (`SVM Lin`) | 98.69 | `80.39 ± 2.54` | `18.31` | 86.6 MB | — | — |
-| `Enh_MiniLM` ModSMOTE (`LinearSVC`) | 99.77 | `83.08 ± 1.32` | `16.70` | 86.6 MB | **5.89 s** | **0.414 s** (~4.3 ms/req) |
-| **`Enh_MPNet` ModSMOTE (`LinearSVC`)** | 99.59 | **`85.35 ± 2.30`** | **`14.24`** *(-8.34 vs B1)* | 417.7 MB | **22.54 s** | **2.441 s** (~25.2 ms/req) |
+| `Enh_MiniLM Mod S-T` (`LinearSVC`) | 99.77 | `83.08 ± 1.32` | `16.70` | 86.6 MB | **5.89 s** | **0.414 s** (~4.3 ms/req) |
+| **`Enh_MPNet Mod S-T` (`LinearSVC`)** | 99.59 | **`85.35 ± 2.30`** | **`14.24`** *(-8.34 vs B1)* | 417.7 MB | **22.54 s** | **2.441 s** (~25.2 ms/req) |
 
 <p align="center">
   <img src="figures/fig8_generalization_gap_and_cost.png" alt="Train-Validation Overfitting Gap and Computational Cost Breakdown" width="96%"/>
